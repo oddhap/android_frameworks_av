@@ -1565,7 +1565,7 @@ Status CameraService::connectHelper(const sp<CALLBACK>& cameraCb, const String8&
             // Otherwise, add client to active clients list
             finishConnectLocked(client, partial);
 
-            sp<ICameraMotor> cameraMotor = ICameraMotor::getService();
+            sp<ICameraMotor> cameraMotor = ICameraMotor::tryGetService();
             if (cameraMotor != nullptr) {
                 cameraMotor->onConnect(cameraId.string());
             }
@@ -2445,7 +2445,7 @@ binder::Status CameraService::BasicClient::disconnect() {
     }
     mDisconnected = true;
 
-    sp<ICameraMotor> cameraMotor = ICameraMotor::getService();
+    sp<ICameraMotor> cameraMotor = ICameraMotor::tryGetService();
     if (cameraMotor != nullptr) {
         cameraMotor->onDisconnect(mCameraIdStr.string());
     }
